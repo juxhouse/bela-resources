@@ -68,12 +68,22 @@ openai.api.url=https://api.openai.com/v1/chat/completions
 # API token for authenticating with OpenAI.
 openai.api.token=openai-api-token
 
-## Password Recovery
+## Lock-out Recovery
 
-Admins can reset any user's password using the BELA UI. If the owner's password is lost and there is no other admin to reset it, you can do this:
-- Change the `owner.email` property above to some dummy address such as dummy@company.com.
+If the owner is locked out from BELA for any reason, another admin can do this:
+
+- In `BELA > Settings`, enable password sign-in and reload the browser.
+- In `BELA > Collaborators`, Add the owner email to the admin's list.
+- In `BELA > Collaborators > Passwords`, reset the owner's password.
+
+If there is no other admin, do this:
+
+- In the properties file: make sure `auth.passwords=true` is set.
+- In the properties file: change the `owner.email` property to some fictional email nobody would guess.
 - Restart the container.
-- Log in to BELA with that email. No password is required the first time.
-- Reset the real owner's password in the BELA > Collaborators page.
-- Change the `owner.email` property above back to the correct owner.
+- Sign in to BELA with that email and NO password.
+- In `BELA > Collaborators`, add the real owner's email to the admins list.
+- Reset the real owner's password in `BELA > Collaborators > Passwords` and hand it to the owner.
+- In the properties file: change the `owner.email` property back to the real owner.
 - Restart the container.
+- The owner will now be able to sign in with the new reset password.
