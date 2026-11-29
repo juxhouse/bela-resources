@@ -13,13 +13,6 @@ Each BELA instance uses its own exclusive data volume. Provide a host directory 
 
 This host directory will be mounted as volume `/bela-data` in the BELA container below.
 
- - **Using Docker:**
-Make the host directory accessible to the BELA container using group 0.
-```bash
-   HOST_DIRECTORY=your-host-directory
-   chgrp -R 0 $HOST_DIRECTORY  &&  chmod -R g+rwX $HOST_DIRECTORY
-```
-
  - **Using Kubernetes**: Use the security context `fsGroup` setting with any non-zero group id.
 
  - **Using Openshift**: Volume access is automatically enabled by the SCC (Security Context Constraints) system.
@@ -29,20 +22,15 @@ Make the host directory accessible to the BELA container using group 0.
 
 ## Starting the BELA Container
 
-This is a minimal example of how to start the BELA container using Docker.
-
-Log in to Docker Hub using the token provided with your BELA Enterprise account:
+This is a minimal example of how to start the BELA container using Docker and the token provided with your BELA Enterprise account:
 
 ```bash
 BELA_DOCKERHUB_TOKEN={your-bela-token}
 echo "$BELA_DOCKERHUB_TOKEN" | docker login -u juxhouse --password-stdin
-```
 
-Start the BELA container:
-
-```
-docker run --pull=always \
-           -v $HOST_DIRECTORY:/bela-data \
+BELA_HOST_DIR={your-host-dir}
+docker run --pull=always --user "$(id -u):0"\
+           -v "$BELA_HOST_DIR":/bela-data \
            -p 8081:8081 \
            juxhouse/bela
 ```
