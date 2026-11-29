@@ -1,6 +1,6 @@
-You can have multiple BELA instances each identified by a different URL prefix.
+You can have multiple BELA instances using the same host address, each identified by a different URL prefix.
 
-Examples for three BELA instances using the same DNS subdomain and different URL prefixes:
+Examples:
 ```
 https://bela.mycompany.com/customers
 https://bela.mycompany.com/billing
