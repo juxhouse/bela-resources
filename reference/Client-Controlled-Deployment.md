@@ -7,20 +7,18 @@ With an enterprise account you can deploy BELA as a container in your own enviro
 
 Determine the required CPU, RAM, and disk resources for your BELA container(s) using this simple [calculator](https://bela.live/container-sizing).
 
-## BELA Data Volume
+## Provide a Host Directory
 
-Each BELA instance uses its own exclusive data volume. Provide a host directory to store all its files. This directory must provide durability equivalent to Amazon EFS and must have a backup procedure enabled.
-
-This host directory will be mounted as volume `/bela-data` in the BELA container below.
+Provide a host directory to be mounted as volume `/bela-data` in the BELA container below.
 
  - **Using Kubernetes**: Use the security context `fsGroup` setting with any non-zero group id.
 
  - **Using Openshift**: Volume access is automatically enabled by the SCC (Security Context Constraints) system.
 
 > [!CAUTION]
-> **The container must be configured as a single instance.** No more than one container can access the same data volume. The container cannot be configured for horizontal scaling. On Kubernetes, Openshift, etc, use the ReadWriteOnce access mode.
+> **The container must be configured as a single instance.** You cannot have more than one container accessing the data volume at the same time. Configure container restart to kill the previous container BEFORE starting the new one. The container cannot be configured for horizontal scaling. On Kubernetes, Openshift, etc, use the ReadWriteOnce access mode.
 
-## Starting the BELA Container
+## Start the BELA Container
 
 This is a minimal example of how to start the BELA container using Docker and the token provided with your BELA Enterprise account:
 
@@ -35,7 +33,7 @@ docker run --pull=always --user "$(id -u):0"\
            juxhouse/bela
 ```
 
-## Health Checks (Optional)
+## Configure Health Checks (Optional)
 
 If you are using a container orchestration platform such as Kubernetes, you can configure startup, readiness and liveness probes [like this](/reference/Container-Health-Checks.md).
 
@@ -50,14 +48,14 @@ BELA serves plain HTTP on port 8081. Configure your reverse-proxy on the host to
 BELA should now be accessible by HTTPS on the domain you configured.
 
 
-## Configure BELA
+## Configure BELA Access
 
 When you run BELA for the first time, this file will be created in your host directory, mentioned above:
 ```bash
    $HOST_DIRECTORY/config/bela.properties
 ```
 
-Edit that file to configure your BELA instance using this [template](/reference/bela.properties.md).
+Edit that file to configure access using this [template](/reference/bela.properties.md).
 
 Restart the BELA container.
 
