@@ -56,8 +56,6 @@ When you run BELA for the first time, this file will be created in your host dir
 
 Edit that file to configure access using this [template](/reference/bela.properties.md).
 
-Restart the BELA container.
-
 ## Troubleshooting
 
 Your host directory, mentioned above, will contain a `logs` folder with logs from BELA executions. It can provide error messages and insights.
