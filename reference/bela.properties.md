@@ -74,7 +74,7 @@ If the owner is locked out from BELA for any reason, another admin can do this:
 
 - In `BELA > Settings`, enable password sign-in and reload the browser.
 - In `BELA > Collaborators > Passwords`, reset the owner's password.
-- The owner can now sign in with the new password and reset it again himself.
+- The owner can now sign in with the new password and reset it again.
 
 If there is no other admin, do this:
 
@@ -86,4 +86,5 @@ If there is no other admin, do this:
 - Reset the real owner's password in `BELA > Collaborators > Passwords` and hand it to the owner.
 - In the properties file: change the `owner.email` property back to the real owner.
 - Restart the container.
-- The owner can now sign in with the new password and reset it again himself.
+- The owner can now sign in with the new password and reset it again.
+- If you are using SSO: fix its settings in `BELA > Settings`. Once SSO is working, remove this line from the properties file: `auth.passwords=true`.
