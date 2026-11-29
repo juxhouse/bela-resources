@@ -73,8 +73,8 @@ openai.api.token=openai-api-token
 If the owner is locked out from BELA for any reason, another admin can do this:
 
 - In `BELA > Settings`, enable password sign-in and reload the browser.
-- In `BELA > Collaborators`, Add the owner email to the admin's list.
 - In `BELA > Collaborators > Passwords`, reset the owner's password.
+- The owner can now sign in with the new password and reset it again himself.
 
 If there is no other admin, do this:
 
