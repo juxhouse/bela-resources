@@ -15,7 +15,7 @@ url.prefix=customers
 ```
 Now BELA will accept requests in this format:
 ```
-https://{your-bela-host}/customers
+https://{your-bela-host}/customers/...
 ```
 
 ## 2. Configure Your Proxy
@@ -28,4 +28,8 @@ Configure your reverse proxy to route requests to each BELA instance according t
 Create an app in your SSO for each BELA instance, with this redirect URI:
 ```
 https://{your-bela-host}/{your-url-prefix}/callback
+```
+Example:
+```
+https://{your-bela-host}/customers/callback
 ```
