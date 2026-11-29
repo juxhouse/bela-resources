@@ -15,7 +15,7 @@ Provide a host directory to be mounted as volume `/bela-data` in the BELA contai
  - **Using Openshift**: Volume access is automatically enabled by the SCC (Security Context Constraints) system.
 
 > [!CAUTION]
-> **The container must be configured as a single instance.** You cannot have more than one container accessing the data volume at the same time. Configure container restart to kill the previous container BEFORE starting the new one. The container cannot be configured for horizontal scaling. On Kubernetes, Openshift, etc, use the ReadWriteOnce access mode.
+> **The container must be configured as a single instance.** You cannot have more than one container accessing the data volume at the same time. Configure container restart to kill the previous container BEFORE starting the new one. Do not configure the container for horizontal scaling. On Kubernetes, Openshift, etc, use the ReadWriteOnce access mode.
 
 ## Start the BELA Container
 
