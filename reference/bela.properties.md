@@ -86,4 +86,4 @@ If there is no other admin, do this:
 - Reset the real owner's password in `BELA > Collaborators > Passwords` and hand it to the owner.
 - In the properties file: change the `owner.email` property back to the real owner.
 - Restart the container.
-- The owner will now be able to sign in with the new reset password.
+- The owner can now sign in with the new password and reset it again himself.
