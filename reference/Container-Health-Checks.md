@@ -10,7 +10,7 @@ The example setting below sets the maximum startup time at 30 min.
 startupProbe:
   httpGet:
     path: /api/health
-    port: 8080
+    port: 8081
   failureThreshold: 900         # 900 × 2s = 30 minutes
   periodSeconds: 2
   timeoutSeconds: 2
@@ -18,7 +18,7 @@ startupProbe:
 readinessProbe:
   httpGet:
     path: /api/health
-    port: 8080
+    port: 8081
   periodSeconds: 5
   timeoutSeconds: 2
   failureThreshold: 3
@@ -26,7 +26,7 @@ readinessProbe:
 livenessProbe:
   httpGet:
     path: /api/health
-    port: 8080
+    port: 8081
   periodSeconds: 10
   timeoutSeconds: 3
   failureThreshold: 5
