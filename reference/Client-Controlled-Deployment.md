@@ -28,7 +28,7 @@ This is a minimal example of how to start the BELA container using Docker and th
 BELA_DOCKERHUB_TOKEN={your-bela-token}
 echo "$BELA_DOCKERHUB_TOKEN" | docker login -u juxhouse --password-stdin
 
-BELA_HOST_DIR={your-host-dir}
+BELA_HOST_DIR={your-host-directory}
 docker run --pull=always --user "$(id -u):0"\
            -v "$BELA_HOST_DIR":/bela-data \
            -p 8081:8081 \
