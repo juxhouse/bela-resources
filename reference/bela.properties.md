@@ -1,4 +1,4 @@
-# Configure BELA Access
+# Configuring BELA
 
 When you first run the BELA container, it will create this file in the `config` folder:
 
