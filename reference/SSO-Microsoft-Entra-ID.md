@@ -13,13 +13,15 @@ To enable Single Sign-On (SSO) for BELA using Microsoft Entra ID as the identity
   - Click "Register"
 
 ## Get your Client ID and create a new Client Secret
-Your Client ID will be on display, it is listed as "Application (client) ID". Now, to create a Client Secret:
+Your Client ID will be on display, it is listed as "Application (client) ID". Take note of it.
+
+Create a Client Secret:
 - Go to "Certificates & secrets":
   - In the left sidebar, under the "Manage" section, click on "Certificates & secrets"
   - Click on "New client secret"
   - You may provide a "Description", and set the expiration date for the secret
   - Click on "Add"
-  - You will now see a table with your secret. The column named value corresponds to the client secret
+  - You will now see a table. The column named `value` corresponds to the client secret. Take note of it.
 
 ## Obtain the OpenID Configuration URL
 Under your application overview, click on the "Endpoints" tab. The OpenID Connect configuration URL should be listed as "OpenID Connect metadata document". It looks like:
@@ -28,4 +30,4 @@ https://login.microsoftonline.com/{tenant-id}/v2.0/.well-known/openid-configurat
 ```
 
 ## Configuring BELA SSO
-Now you have the information needed to configure [BELA SSO](/reference/bela.properties.md#single-sign-on-sso-optional).
+Now you have the information needed to configure [BELA SSO](/reference/bela.properties.md#single-sign-on-sso).
