@@ -19,9 +19,9 @@ To enable Single Sign-On (SSO) for BELA using Google as the identity provider, f
 - Select Application Type:
   - Choose "Web application" as the application type
 - Set Redirect URIs:
-  - Under "Authorized redirect URIs," enter https://{your-bela-host}/callback
+  - Under "Authorized redirect URIs", enter `https://{your-bela-host}/callback`
 - Create the Credentials:
-  - Click "Create." You will see your Client ID and Client Secret. Make sure to save these credentials securely
+  - Click "Create" and you will see your Client ID and Client Secret. Take note of them.
 
 ## Obtain the OpenID Configuration URL
 The OpenID Connect configuration URL for Google is:
