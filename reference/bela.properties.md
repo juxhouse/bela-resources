@@ -26,7 +26,7 @@ owner.email=person@your-company.com
 # Set this password when configuring BELA for the first time or
 # when the owner is locked out for any reason (lost password, SSO provider is down, etc).
 # Remember to comment out this line afterwards.
-# owner.recovery.password={your-password}
+owner.recovery.password={your-password}
 ```
 
 Restart the container and access the BELA app using the password above.
