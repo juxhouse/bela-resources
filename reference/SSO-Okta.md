@@ -13,7 +13,7 @@ To enable Single Sign-On (SSO) for BELA using Okta as the identity provider, fol
 
 After creating the application, you need to click on the tab "Settings" to be directed to your new applcation settings page.
 
- - Under "Basic Information", you can get the Client ID and Client Secret
+ - Under "Basic Information", take note of the Client ID and Client Secret
 
  - Under "Application URIs" add the URI where users will be redirected after authentication (e.g., https://{your-bela-host}/callback)
 
@@ -27,4 +27,4 @@ https://{your-okta-domain}/.well-known/openid-configuration
 ```
 
 ## Configuring BELA SSO
-Now you have the information needed to configure [BELA SSO](/reference/bela.properties.md#single-sign-on-sso-optional).
+Now you have the information needed to configure [BELA SSO](/reference/bela.properties.md##single-sign-on-sso).
