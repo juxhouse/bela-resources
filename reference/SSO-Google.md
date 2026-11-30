@@ -1,4 +1,4 @@
-# Google
+# Google SSO
 To enable Single Sign-On (SSO) for BELA using Google as the identity provider, follow these steps:
 
 ## Create a Google Cloud Project
@@ -30,4 +30,4 @@ https://accounts.google.com/.well-known/openid-configuration
 ```
 
 ## Configuring BELA SSO
-Now you have the information needed to configure [BELA SSO](/reference/bela.properties.md#single-sign-on-sso-optional).
+Now you have the information needed to configure [BELA SSO](/reference/bela.properties.md#single-sign-on-sso).
