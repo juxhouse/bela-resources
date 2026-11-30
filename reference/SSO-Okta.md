@@ -1,4 +1,4 @@
-# Okta
+# Okta SSO
 To enable Single Sign-On (SSO) for BELA using Okta as the identity provider, follow these steps to obtain the required credentials and configure your application:
 
 ## Create a new application
