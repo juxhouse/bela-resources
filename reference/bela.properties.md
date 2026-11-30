@@ -1,36 +1,52 @@
 # Configure BELA Access
 
-When you first run the BELA container, it will create this file:
+When you first run the BELA container, it will create this file in the `config` folder:
 
 ```bash
    $HOST_DIRECTORY/config/bela.properties
 ```
 
-Edit that file to configure access for BELA.
+Edit that file to configure user access to BELA. You have 2 options:
 
-## Anonymous Access (Optional)
+## Anonymous Access (Option 1)
 
-If you are just trying out BELA, you only need this single line in the file:
+If you are just trying out BELA on your local machine or inside your company's VPN, you only need this line in the `bela.properties` file:
 ```
 anonymous=true
 ```
-Anyone will be able access BELA without needing to log in. That's the simplest configuration.
+Anyone will be able to access BELA as an admin without needing to log in. That's the simplest configuration.
 
-## Configuration Template
 
-This is sample bela.properties file with more configuration options:
+## Restricted Access (Option 2)
 
 ```properties
 # The email of the owner of the BELA installation within your organization.
 owner.email=person@your-company.com
 
-# Set this temporarily if you have lost the owner's password.
-# owner.password=...
-
-# Enable this instead of the openid configs above if you want to use user+password authentication.
-# auth.passwords=true
-
+# Set this password when configuring BELA for the first time or
+# when the owner is locked out for any reason (lost password, SSO provider is down, etc).
+# Remember to comment out this line afterwards.
+# owner.recovery.password={your-password}
 ```
+
+Restart the container and access the BELA app using the password above.
+
+All the following settings are done in the BELA UI.
+
+
+## BELA > Settings
+
+In the `BELA > Settings` page:
+
+- Enable email+password logins, if you want.
+- Configure Single Sign-On
+
+## BELA > Collaborators
+
+In the `BELA > Collabrators` page:
+
+List the emails of 
+List the users.
 
 ## Single Sign-On (SSO) (Optional)
 
@@ -68,23 +84,3 @@ openai.api.url=https://api.openai.com/v1/chat/completions
 # API token for authenticating with OpenAI.
 openai.api.token=openai-api-token
 
-## Lock-out Recovery
-
-If the owner is locked out from BELA for any reason, another admin can do this:
-
-- In `BELA > Settings`, enable password sign-in and reload the browser.
-- In `BELA > Collaborators > Passwords`, reset the owner's password.
-- The owner can now sign in with the new password and reset it again.
-
-If there is no other admin, do this:
-
-- In the properties file: make sure `auth.passwords=true` is set.
-- In the properties file: change the `owner.email` property to some fictional email nobody would guess.
-- Restart the container.
-- Sign in to BELA with that email and NO password.
-- In `BELA > Collaborators`, add the real owner's email to the admins list.
-- Reset the real owner's password in `BELA > Collaborators > Passwords` and hand it to the owner.
-- In the properties file: change the `owner.email` property back to the real owner.
-- Restart the container.
-- The owner can now sign in with the new password and reset it again.
-- If you are using SSO: fix its settings in `BELA > Settings`. Once SSO is working, remove this line from the properties file: `auth.passwords=true`.
